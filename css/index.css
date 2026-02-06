@@ -1,0 +1,520 @@
+@charset "utf-8";
+
+/* <weight>: Use a value from 200 to 900 */
+/*  <uniquifier>: Use a unique and descriptive class name */
+/* .noto-serif-jp-<uniquifier> {
+  font-family: "Noto Serif JP", serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style:normal;
+} */
+
+*,
+::before,
+::after {
+   padding: 0;
+   margin: 0;
+   box-sizing: border-box;
+}
+
+ul,
+ol {
+   list-style: none;
+}
+
+a {
+   color: inherit;
+   text-decoration: none;
+}
+
+body {
+   font-family: "Noto Serif JP", serif;
+   font-size: 18px;
+   color: #000;
+   line-height: 1;
+   background-color: #fff;
+   overflow-x: hidden;
+}
+
+img {
+   max-width: 100%;
+}
+
+.opening {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100vw;
+   height: 100vh;
+   background-color: #ffffff;
+   z-index: 9999;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+
+   opacity: 1;
+   transition: opacity 1.5s ease-out, visibility 1.5s step-end;
+}
+
+.opening img {
+   max-width: 100%;
+   object-fit: cover;
+}
+
+.fade-out {
+   opacity: 0;
+   visibility: hidden;
+}
+
+/* ここからヘッダー */
+.header-inner {
+   /* max-width: 1366px; */
+   max-width: 100%;
+   height: 100vh;
+   margin: 0 auto;
+   padding: 0 40px;
+   background-image: url(../img/header-image.jpg);
+   background-repeat: no-repeat;
+   background-position: center center;
+   background-size: cover;
+   display: flex;
+   color: #fff;
+   position: relative;
+}
+
+.logo-white {
+   display: block;
+   width: 147px;
+   padding: 40px 0 0;
+}
+
+.first-title {
+   position: absolute;
+   left: 15%;
+   bottom: 15%;
+}
+
+.header-site-menu {
+   position: absolute;
+   right: 0;
+   writing-mode: vertical-rl;
+   margin: 10% 10% 0 0;
+}
+.site-menu ul li {
+   margin: 0 20px;
+}
+.site-menu ul li a {
+   position: relative;
+   padding: 5px 0 0 0;
+   display: inline-block;
+   transition: transform 0.3s ease;
+}
+.site-menu ul li a::before {
+   content: "";
+   position: absolute;
+   background-color: #fff;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 2px;
+}
+.site-menu ul li a:hover {
+   transform: scale(1.1);
+}
+
+.language {
+   position: absolute;
+   right: 0;
+   bottom: 0;
+   padding: 0 40px 30px 0;
+}
+.language a {
+   margin: 0 10px;
+   display: inline-block;
+   position: relative;
+   padding-bottom: 15px;
+}
+
+.japan::after {
+   position: absolute;
+   content: "";
+   border: 5px solid #fff;
+   border-radius: 50%;
+   bottom: 0;
+   right: 50%;
+   left: 50%;
+}
+.japan:hover {
+   transform: scaleX(1.1);
+}
+.english:hover {
+   transform: scaleX(1.1);
+}
+
+/* ここからメインsection（about) */
+
+.about {
+   /* max-width: 1366px; */
+   max-width: 100%;
+   height: 100vh;
+   margin: 0 auto;
+   background-image: url(../img/about.jpg);
+   background-repeat: no-repeat;
+   background-position: center center;
+   background-size: cover;
+   display: flex;
+   position: relative;
+   justify-content: center;
+   align-items: center;
+}
+.about::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background-color: rgba(255, 255, 255, 0.5);
+   z-index: 1;
+}
+.about-inner {
+   width: 80%;
+   height: 90%;
+   display: flex;
+   flex-direction: row-reverse;
+   justify-content: center;
+   align-items: center;
+   gap: 50px;
+}
+.about-title {
+   writing-mode: vertical-rl;
+   z-index: 3;
+   font-size: 26px;
+   font-weight: bold;
+}
+.about-text {
+   z-index: 2;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-around;
+   align-items: flex-start;
+   font-size: 26px;
+   writing-mode: vertical-rl;
+   align-content: space-between;
+}
+
+.about-text-n {
+   margin: 0 50px;
+   line-height: 1.5;
+}
+.about-detail {
+   writing-mode: vertical-rl;
+   transition: transform 0.3s ease;
+   transform-origin: top;
+}
+.about-detail:hover {
+   transform: scale(1.05);
+}
+
+/* ここからsection(airtist) */
+.airtist {
+   max-width: 100%;
+   height: 200vh;
+   background-color: #3f4551;
+   margin: 0 auto;
+   display: flex;
+   position: relative;
+}
+
+.airtist h2 {
+   color: #fff;
+   writing-mode: vertical-rl;
+   position: absolute;
+   right: 8%;
+   top: 2%;
+   font-size: 60px;
+   font-weight: bold;
+}
+
+.father {
+   background-color: #fff;
+   position: absolute;
+   z-index: 3;
+   width: 80%;
+   height: 50%;
+   top: 3%;
+   display: flex;
+   flex-direction: row-reverse;
+   padding: 4% 2% 2% 0;
+   border: 2px solid #000;
+
+   transition: transform 1s ease-out, opacity 1s ease-out;
+   opacity: 0;
+   transform: translateX(-100px);
+}
+.father.is-active {
+   opacity: 1;
+   transform: translateX(0);
+}
+
+.father-text {
+   writing-mode: vertical-rl;
+   position: relative;
+   z-index: 2;
+}
+.father-text h3 {
+   font-size: 36px;
+   margin-right: 10%;
+   font-weight: bold;
+}
+.father-text p {
+   margin-top: 10%;
+   margin-right: 5%;
+   font-size: 24px;
+   line-height: 2;
+   font-weight: lighter;
+}
+.father img {
+   height: auto;
+   position: absolute;
+}
+.airtist_gen {
+   right: 5%;
+   bottom: 5%;
+   width: 30%;
+   position: relative;
+   z-index: 1;
+}
+.airtist_father {
+   right: 43%;
+   width: 70%;
+   position: relative;
+   z-index: 0;
+}
+
+.son {
+   background-color: #fff;
+   position: absolute;
+   z-index: 1;
+   width: 80%;
+   height: 50%;
+   display: flex;
+   bottom: 3%;
+   right: 0;
+   padding: 8% 0 1% 7%;
+   border: 2px solid #000;
+   transition: transform 1s ease-out, opacity 1s ease-out;
+   opacity: 0;
+   transform: translateX(100px);
+}
+.son.is-active {
+   opacity: 1;
+   transform: translateX(0);
+}
+.son-text {
+   writing-mode: vertical-rl;
+   position: absolute;
+   height: 500px;
+   z-index: 2;
+}
+.son-text h3 {
+   font-size: 36px;
+   font-weight: bold;
+}
+.son-text p {
+   margin-top: 5%;
+   margin-right: 5%;
+   margin-left: 5%;
+   font-size: 24px;
+   line-height: 2;
+   height: auto;
+   font-weight: lighter;
+}
+.son img {
+   height: auto;
+   position: absolute;
+}
+.airtist_shizuku {
+   width: 30%;
+   bottom: 3%;
+}
+.airtist_son {
+   right: 0;
+   width: 60%;
+}
+
+/* ここからsection(production) */
+
+.production {
+   max-width: 100%;
+   height: 100vh;
+   margin: 0 auto;
+   display: flex;
+   position: relative;
+}
+.production-title {
+   position: absolute;
+   writing-mode: vertical-rl;
+   z-index: 1;
+   font-size: 30px;
+   margin-top: 5%;
+   margin-left: 5%;
+}
+.production-inner {
+   background-color: #f8f8f8;
+   width: 100%;
+   margin-top: 10%;
+   /* margin-left: 5%; */
+   padding-top: 45px;
+}
+.item-list {
+   display: flex;
+   padding: 40px 60px 10px 60px;
+   overflow-x: scroll;
+}
+.item-list li {
+   flex-shrink: 0;
+   width: 400px;
+   margin-left: 75px;
+}
+.item-list dl {
+   margin-top: 20px;
+}
+.item-list dt {
+   font-weight: bold;
+}
+.item-list .price {
+   margin-top: 15px;
+}
+.link-button-detail {
+   color: #000;
+   margin: 30px 0 0 20px;
+}
+
+/* ここからsection(access) */
+.access {
+   max-width: 100%;
+   height: 600px;
+   margin: 0 auto;
+   display: flex;
+   position: relative;
+}
+.access-title h3 {
+   font-size: 24px;
+   font-weight: bold;
+}
+.map {
+   width: 930px;
+   max-width: 90%;
+   margin-top: 75px;
+   margin-left: auto;
+   margin-right: auto;
+}
+.map iframe {
+   display: block;
+   width: 100%;
+   height: 320px;
+   margin: 25px;
+}
+
+/* ここからfooter */
+.footer::before {
+   content: "";
+   display: block;
+   width: calc(100% - 50px);
+   height: 3px;
+   background-color: #000;
+   margin: 0 auto;
+}
+.footer-title {
+   max-width: 100%;
+   margin: 20px auto 0;
+   position: relative;
+   display: flex;
+   justify-content: center;
+}
+
+.footer-site-menu ul {
+   display: flex;
+}
+.footer-site-menu ul li {
+   margin-left: 20px;
+   margin-right: 20px;
+}
+.footer-about {
+   max-width: 100%;
+   height: 400px;
+   margin: 0 auto;
+   display: flex;
+   position: relative;
+   padding: 50px 100px 50px;
+   justify-content: center;
+}
+.footer-logo {
+   display: block;
+   width: 235px;
+}
+.footer-about-detail {
+   display: flex;
+   flex-direction: column;
+   margin-left: 20px;
+}
+.footer-about-detail h3 {
+   font-size: 30px;
+   margin-bottom: 20px;
+}
+.footer-about-detail p {
+   font-size: 20px;
+   line-height: 2;
+}
+.sns-logo {
+   display: flex;
+}
+.insta-logo {
+   display: block;
+   width: 50px;
+   margin: 0 10px;
+}
+.youtube-logo {
+   display: block;
+   width: 50px;
+   margin: 0 10px;
+}
+.x-logo {
+   display: block;
+   width: 50px;
+   margin: 0 10px;
+}
+
+/* ここからボタン */
+.back-to-top {
+   position: fixed;
+   bottom: 50px;
+   right: 50px;
+   z-index: 1000;
+
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 60px;
+   height: 60px;
+   background-color: #333;
+   color: #fff;
+   text-decoration: none;
+   border-radius: 50%;
+   font-size: 25px;
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+   cursor: pointer;
+   transition: opacity 0.3s, transform 0.3s;
+}
+
+.back-to-top:hover {
+   background-color: #555;
+   transform: scale(1.05);
+}
+
+.back-to-top.hidden {
+   opacity: 0;
+   pointer-events: none;
+}
